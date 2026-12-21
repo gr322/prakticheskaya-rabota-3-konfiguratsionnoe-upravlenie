@@ -39,10 +39,9 @@ class Machine:
             regs[b] = c
         elif command.op == Op.STORE:
             self.memory[c] = regs[b]
-        elif command.op == Op.READ:
-            regs[rest[0]] = self.read(regs[c] + b)
         else:
-            raise ValueError("операция АЛУ ещё не реализована")
+            value = self.read(regs[c] + b)
+            regs[rest[0]] = ~value if command.op == Op.NOT else value
 
     def run(self):
         for pc in range(self.length):
