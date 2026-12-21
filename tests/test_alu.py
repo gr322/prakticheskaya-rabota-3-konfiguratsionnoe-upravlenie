@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from test_machine import run
+from tests.test_machine import run
 
 
 class Inversion(unittest.TestCase):
