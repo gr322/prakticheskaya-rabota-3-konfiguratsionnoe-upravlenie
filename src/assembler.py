@@ -1,6 +1,8 @@
 import argparse
 from pathlib import Path
 
+from .codec import encode, listing
+from .files import check_paths, save
 from .parser import parse
 
 
@@ -14,11 +16,15 @@ def arguments():
 
 def main():
     args = arguments()
+    check_paths(args.input, args.output)
     with args.input.open(encoding="utf-8-sig", newline="") as stream:
         program = parse(stream)
+    blocks = [encode(command) for command in program]
+    save(args.output, lambda stream: stream.writelines(blocks))
+    print(f"Размер файла в байтах: {args.output.stat().st_size}")
     if args.test:
-        for command in program:
-            print(command.fields())
+        for block in blocks:
+            print(listing(block))
 
 
 if __name__ == "__main__":
